@@ -1,5 +1,18 @@
 import { getSettings } from "../../config/settings";
 
+function resolveShortUrl(value) {
+  const shortUrl = value?.trim();
+  if (shortUrl) {
+    try {
+      const url = new URL(shortUrl, window.location.origin);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+    } catch {
+      // Use the current page URL if the short link cannot be parsed.
+    }
+  }
+  return window.location.href;
+}
+
 /**
  * Replace placeholders in URL template
  * @param {string} template - URL template
@@ -43,7 +56,8 @@ export function setShareLinks(text = "", customSettings = null) {
     shareContainer.style.display = "";
   }
 
-  const currentUrl = encodeURIComponent(window.location.href);
+  const shortUrlInput = document.getElementById("shorturlitem");
+  const currentUrl = encodeURIComponent(resolveShortUrl(shortUrlInput?.value));
   const shareText = encodeURIComponent(text);
 
   // Iterate through all configured platforms

@@ -15,3 +15,6 @@
 
 // Import contents list component
 @use './contents/components/contentsList';
+
+// Import advanced search compatibility styles
+@use './search/advancedSearch';

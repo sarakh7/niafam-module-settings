@@ -101,6 +101,7 @@
     "shortlink": {
       "title": "Short Link",
       "copy": "Copy Link",
+      "copyShort": "Copy Short Link",
       "copied": "Copied!",
       "failed": "Failed to copy!"
     },

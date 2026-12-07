@@ -86,21 +86,21 @@ function showAlert(options = {}) {
 }
 
 /**
- * Validate if a string is a valid URL
- * @param {string} string - String to validate
- * @returns {boolean} True if valid URL
+ * Resolve a short link to an absolute HTTP(S) URL.
+ * @param {string} value - Short link from the hidden input
+ * @returns {string|null} Absolute short link or null if unavailable
  */
-function isValidUrl(string) {
-  if (!string || string.trim() === "") {
-    return false;
+function resolveShortUrl(value) {
+  const shortUrl = value?.trim();
+  if (shortUrl) {
+    try {
+      const url = new URL(shortUrl, window.location.origin);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+    } catch {
+      // Treat malformed short links as unavailable.
+    }
   }
-
-  try {
-    new URL(string);
-    return true;
-  } catch (_) {
-    return false;
-  }
+  return null;
 }
 
 /**
@@ -124,23 +124,32 @@ export function initCopyShortUrl(options = {}) {
     return;
   }
 
+  // Keep the visible label and localization key consistent with the copied URL
+  function updateCopyLabel() {
+    const shortUrlItem = document.getElementById(inputId);
+    const shortUrl = resolveShortUrl(shortUrlItem?.value);
+    const labelKey = shortUrl ? "tools.shortlink.copyShort" : "tools.shortlink.copy";
+    const label = i18next.t(labelKey);
+    const labelElement = copyLinkButton.querySelector(".esprit-article-shortlink__text");
+
+    copyLinkButton.setAttribute("data-i18n", `[aria-label]${labelKey}`);
+    copyLinkButton.setAttribute("aria-label", label);
+
+    if (labelElement) {
+      labelElement.setAttribute("data-i18n", labelKey);
+      labelElement.textContent = label;
+    }
+
+    return shortUrl || window.location.href;
+  }
+
+  updateCopyLabel();
+
   copyLinkButton.addEventListener("click", (e) => {
     e.preventDefault();
 
-    const shortUrlItem = document.getElementById(inputId);
     const shortUrlTooltip = document.getElementById(alertId);
-
-    if (!shortUrlItem) {
-      console.warn(`Short URL input not found: #${inputId}`);
-      return;
-    }
-
-    let text = shortUrlItem.getAttribute("value");
-
-    // If value is empty or not a valid URL, use current page URL
-    if (!isValidUrl(text)) {
-      text = window.location.href;
-    }
+    const text = updateCopyLabel();
 
     copyToClipboard(text).then((success) => {
       if (!shortUrlTooltip) return;
