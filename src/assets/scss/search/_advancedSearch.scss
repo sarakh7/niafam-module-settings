@@ -1,0 +1,75 @@
+@use '../common/esfonticon/variables' as icons;
+
+/**
+ * Advanced Search Compatibility
+ * Map legacy controls to the current icon font and keep results visible
+ */
+
+.es-search-content {
+  // ===== CONTENT GROUP TREE =====
+
+  .treeview {
+    // Keep icon slots stable when selection or expansion changes in RTL layouts
+    span.icon {
+      display: inline-block;
+      box-sizing: border-box;
+      width: 16px;
+      min-width: 16px;
+      height: 16px;
+      margin-right: 0;
+      margin-left: 5px;
+      line-height: 16px;
+      text-align: center;
+      vertical-align: middle;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .esprit-plus-button::before {
+      content: icons.$esprit-fi-rr-plus;
+    }
+
+    .esprit-minus-button::before {
+      content: icons.$esprit-fi-rr-minus;
+    }
+
+    .esprit-checked::before {
+      content: icons.$esprit-fi-rr-checkbox;
+    }
+
+    // Draw the empty checkbox without loading another icon font
+    .esprit-unchecked::before {
+      content: "";
+      display: inline-block;
+      box-sizing: border-box;
+      width: 0.85em;
+      height: 0.85em;
+      border: 1.5px solid currentColor;
+      border-radius: 2px;
+      vertical-align: -0.05em;
+    }
+  }
+
+  // ===== DATE AND PAGINATION ICONS =====
+
+  .es-input-group .esprit-calendar-search::before {
+    content: icons.$esprit-fi-rr-calendar;
+  }
+
+  .pagination .esprit-right-arrow::before {
+    content: icons.$esprit-fi-rr-angle-right;
+  }
+
+  .pagination .esprit-left-arrow::before {
+    content: icons.$esprit-fi-rr-angle-left;
+  }
+
+  // ===== SEARCH RESULT VISIBILITY =====
+
+  // Search results must remain visible when animation initialization is delayed
+  .esprit-contents-list-item {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}

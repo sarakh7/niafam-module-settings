@@ -101,6 +101,7 @@
     "shortlink": {
       "title": "Kısa Link",
       "copy": "Linki Kopyala",
+      "copyShort": "Kısa Linki Kopyala",
       "copied": "Kopyalandı!",
       "failed": "Kopyalama başarısız!"
     },
